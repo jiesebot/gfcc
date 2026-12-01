@@ -27,7 +27,7 @@ window.CAMPAIGN = {
   // Calendar: Settings and sharing > Integrate calendar > Calendar ID.
   // Paste the ID below. This is a public identifier, not an API key.
   // Example format: "abc123def456@group.calendar.google.com"
-  publicCalendarId: "",
+  publicCalendarId: "1b8b66124489b0f9dc7c8454dd148a9a97fdfb5ea8cc2b6d98e4dee69d5a5161@group.calendar.google.com",
 
   // Buttons and links appear only once valid destinations are supplied.
   volunteerUrl: "",

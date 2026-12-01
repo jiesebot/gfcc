@@ -1,3 +1,5 @@
+**Update: the supplied calendar ID is already entered in `site-config.js`. Verify that this calendar is public by opening the Events page in a signed-out browser.**
+
 # Campaign Events: Google Calendar auto-update
 
 The website includes a home-page upcoming-events embed and a separate `events.html` page. Both will automatically reflect your **public Google Calendar** without touching GitHub or using an API key.
