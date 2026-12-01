@@ -1,6 +1,131 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free nonpartisan educational games about Green Bay city government and public services."><title>Green Bay Civics Arcade</title><link rel="stylesheet" href="civics.css?v=1"><script defer src="civics.js?v=1"></script></head>
-<body><a class="skip" href="#main">Skip to games</a><header><div class="wrap"><span class="eyebrow">LOCAL GOVERNMENT • LEARN BY PLAYING</span><h1>Green Bay Civics Arcade</h1><p>Explore how a city works. Play three little games, learn who does what, and try making a pretend city budget.</p><nav aria-label="Games"><a href="#hoops">Civic hoops</a><a href="#runner">Riverfront runner</a><a href="#budget">Budget builder</a></nav></div></header><main id="main" class="wrap">
-<section id="hoops" class="game"><div class="intro"><span class="tag">01 / TIMING GAME</span><h2>Civic Hoops</h2><p>Stop the moving meter in the green zone to sink a basket. Each basket unlocks a question about local government.</p></div><div class="stats"><span> baskets: <b id="hoop-score">0</b></span><span> Attempts: <b id="hoop-tries">0</b></span><span> Facts learned: <b id="hoop-facts">0</b></span></div><canvas id="hoop-canvas" width="640" height="300" aria-label="Basketball court animation"></canvas><div class="meter" id="hoop-meter" aria-hidden="true"><span class="zone"></span><span id="hoop-marker"></span></div><div class="controls"><button id="hoop-shoot">Shoot!</button><button id="hoop-practice" class="secondary">Practice question (no timing)</button><button id="hoop-reset" class="secondary">Reset</button></div><p id="hoop-status" role="status">Press Shoot when the marker reaches green.</p><div id="hoop-quiz" class="quiz" hidden></div></section>
-<section id="runner" class="game"><div class="intro"><span class="tag">02 / JUMPING GAME</span><h2>Riverfront Runner</h2><p>Guide a little dinosaur along an imaginary Fox River trail. Jump over crates, reach checkpoints, and learn about city services.</p></div><div class="stats"><span> Distance: <b id="run-distance">0</b> m</span><span> Checkpoints: <b id="run-facts">0</b></span><span> Best distance: <b id="run-best">0</b> m</span></div><canvas id="run-canvas" width="640" height="260" aria-label="Dinosaur running along a cartoon riverfront trail"></canvas><div class="controls"><button id="run-start">Start run</button><button id="run-jump" disabled>Jump</button><button id="run-pause" class="secondary" disabled>Pause</button><button id="run-practice" class="secondary">Practice question (no running)</button></div><p id="run-status" role="status">Use Jump or Space while the Jump button is focused. Checkpoints pause the game.</p><div id="run-quiz" class="quiz" hidden></div></section>
-<section id="budget" class="game"><div class="intro"><span class="tag">03 / CITY PLANNING PUZZLE</span><h2>Build a City Budget</h2><p>You have 100 pretend coins. Allocate them among five services. Each needs at least 10 coins. Can you meet every minimum and spend exactly 100?</p><p class="small">This is a fictional exercise, not Green Bay’s actual budget or a recommendation about public spending.</p></div><div class="stats"><span> Allocated: <b id="budget-total">50</b> / 100</span><span> Remaining: <b id="budget-left">50</b></span></div><div id="budget-sliders"></div><div class="controls"><button id="budget-check">Check budget</button><button id="budget-reset" class="secondary">Reset</button></div><p id="budget-status" role="status">Every service has a role. There are many valid budgets.</p></section>
-<section class="sources"><h2>Explore real local government</h2><p>These games teach general civic facts. They do not ask players to support a candidate, party, or policy. No accounts, analytics, personal information, or leaderboards are used by the games.</p><ul><li><a href="https://www.greenbaywi.gov/27/Government">City of Green Bay: Government</a></li><li><a href="https://www.greenbaywi.gov/149/Departments">City departments</a></li><li><a href="https://www.greenbaywi.gov/177/Municipal-Laws">Municipal laws and ordinances</a></li><li><a href="https://www.greenbaywi.gov/Meetings">Public meetings</a></li><li><a href="https://www.greenbaywi.gov/elections">City elections office</a></li><li><a href="https://www.greenbaywi.gov/503/Parks-Facilities-Trails">Parks and trails</a></li></ul></section></main><footer class="wrap"><p>Educational resource hosted by Friends of Devan Giese. Not an official City of Green Bay website.</p><a href="index.html">Return to hosting website</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Kid-friendly arcade-style civics games about Green Bay city government and public life.">
+  <meta name="theme-color" content="#FFF7EB">
+  <title>Green Bay Civics Arcade | Devan Giese District 9</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="civics.css?v=2">
+  <script defer src="civics.js?v=2"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to games</a>
+<header class="hero-shell">
+  <div class="wrap hero-head">
+    <a class="back-home" href="index.html">← Back to campaign site</a>
+    <span class="eyebrow">GREEN BAY CIVICS ARCADE • PLAY, LEARN, REPEAT</span>
+    <h1>Arcade-style civics games, built for kids and curious neighbors.</h1>
+    <p class="hero-copy">Three quick browser games, all with a simple goal: keep the action moving while sneaking in a little civic learning about Green Bay, city services, elections, and public life.</p>
+    <nav class="section-nav" aria-label="Games">
+      <a href="#hoops">Civic Hoops</a>
+      <a href="#runner">Riverfront Runner</a>
+      <a href="#ballot">Ballot Box Blitz</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="arcade-intro panel">
+    <div>
+      <span class="tag">HOW THESE WORK</span>
+      <h2>Arcade feel first. Civics in the background.</h2>
+      <p>These are now built to flow like little arcade games: no quiz popups stopping the action. Instead, each game unlocks short civic facts while you keep playing.</p>
+    </div>
+    <ul class="feature-list">
+      <li>Easy to play on keyboard or buttons</li>
+      <li>No accounts, ads, or personal data</li>
+      <li>Short civic facts based on Green Bay local government basics</li>
+    </ul>
+  </section>
+
+  <section id="hoops" class="game panel">
+    <div class="game-head">
+      <div class="intro">
+        <span class="tag">01 / TIMING GAME</span>
+        <h2>Civic Hoops</h2>
+        <p>Sink as many baskets as you can before the clock runs out. Every few made shots unlock a new Green Bay civics fact.</p>
+      </div>
+      <div class="stats" aria-label="Civic Hoops stats">
+        <span>Score <b id="hoop-score">0</b></span>
+        <span>Time <b id="hoop-time">30</b>s</span>
+        <span>Facts <b id="hoop-facts">0</b></span>
+      </div>
+    </div>
+    <canvas id="hoop-canvas" width="720" height="320" aria-label="Arcade basketball game"></canvas>
+    <div class="meter" aria-hidden="true"><span class="zone"></span><span id="hoop-marker"></span></div>
+    <div class="controls">
+      <button id="hoop-start">Start round</button>
+      <button id="hoop-shoot" class="accent" disabled>Shoot</button>
+      <button id="hoop-reset" class="secondary">Reset</button>
+    </div>
+    <p id="hoop-status" class="status" role="status">Start a round, then time your shot when the marker reaches the green band.</p>
+    <div class="fact-card"><strong>Latest fact</strong><p id="hoop-fact-text">Green Bay’s Common Council is the city’s local lawmaking body.</p></div>
+  </section>
+
+  <section id="runner" class="game panel">
+    <div class="game-head">
+      <div class="intro">
+        <span class="tag">02 / ENDLESS RUNNER</span>
+        <h2>Riverfront Runner</h2>
+        <p>Run along a bright cartoon riverfront, jump over obstacles, and keep going. Civic facts appear as quick trail signs while you play.</p>
+      </div>
+      <div class="stats" aria-label="Riverfront Runner stats">
+        <span>Distance <b id="run-distance">0</b>m</span>
+        <span>Best <b id="run-best">0</b>m</span>
+        <span>Facts <b id="run-facts">0</b></span>
+      </div>
+    </div>
+    <canvas id="run-canvas" width="720" height="280" aria-label="Runner game"></canvas>
+    <div class="controls">
+      <button id="run-start">Start run</button>
+      <button id="run-jump" class="accent" disabled>Jump</button>
+      <button id="run-pause" class="secondary" disabled>Pause</button>
+    </div>
+    <p id="run-status" class="status" role="status">Press Start Run, then use Space or Jump to hop over obstacles.</p>
+    <div class="fact-card"><strong>Trail sign</strong><p id="run-fact-text">Green Bay publishes meeting agendas and public information online for residents to review.</p></div>
+  </section>
+
+  <section id="ballot" class="game panel">
+    <div class="game-head">
+      <div class="intro">
+        <span class="tag">03 / CATCH GAME</span>
+        <h2>Ballot Box Blitz</h2>
+        <p>Move the ballot box, catch falling ballots, and avoid the junk. Voting facts unlock as you go.</p>
+      </div>
+      <div class="stats" aria-label="Ballot Box Blitz stats">
+        <span>Ballots <b id="ballot-score">0</b></span>
+        <span>Time <b id="ballot-time">30</b>s</span>
+        <span>Facts <b id="ballot-facts">0</b></span>
+      </div>
+    </div>
+    <canvas id="ballot-canvas" width="720" height="300" aria-label="Ballot catching game"></canvas>
+    <div class="controls">
+      <button id="ballot-start">Start round</button>
+      <button id="ballot-left" class="accent" disabled>Move left</button>
+      <button id="ballot-right" class="accent" disabled>Move right</button>
+      <button id="ballot-reset" class="secondary">Reset</button>
+    </div>
+    <p id="ballot-status" class="status" role="status">Catch ballots, dodge clutter, and move with the arrow keys or buttons.</p>
+    <div class="fact-card"><strong>Voting tip</strong><p id="ballot-fact-text">MyVote Wisconsin helps residents check registration, polling place, and absentee ballot status.</p></div>
+  </section>
+
+  <section class="sources panel">
+    <span class="tag">LEARN MORE</span>
+    <h2>Real places to keep learning.</h2>
+    <p>These games stay playful and simple. For official information, use the city and state resources below.</p>
+    <ul>
+      <li><a href="https://www.greenbaywi.gov/27/Government">City of Green Bay: Government</a></li>
+      <li><a href="https://www.greenbaywi.gov/Meetings">Green Bay meetings portal</a></li>
+      <li><a href="https://www.greenbaywi.gov/elections">Green Bay elections information</a></li>
+      <li><a href="https://myvote.wi.gov/">MyVote Wisconsin</a></li>
+      <li><a href="https://www.greenbaywi.gov/503/Parks-Facilities-Trails">Parks, facilities, and trails</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap arcade-footer">
+  <p>Educational arcade hosted by Friends of Devan Giese. It is not an official City of Green Bay website.</p>
+  <a href="index.html">Return to campaign homepage</a>
+</footer>
+</body>
+</html>
