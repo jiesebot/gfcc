@@ -9,7 +9,10 @@ window.CAMPAIGN = {
   registeredCommitteeName: "Friends of Devan Giese",
 
   // Use an email created for campaign communications, never a private inbox.
-  contactEmail: "",
+  contactEmail: "devan@gieseforcitycouncil.com",
+  contactPhone: "920-215-2116",
+  // Set to your verified Formspree URL, e.g. https://formspree.io/f/abc123
+  feedbackEndpoint: "",
 
   // Optional: add a local image to assets/, then enter its relative path.
   // Example: "assets/devan-photo.jpg"

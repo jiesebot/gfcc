@@ -214,3 +214,27 @@
     }
   }
 })();
+
+// Campaign telephone and optional Formspree feedback
+(() => {
+  const c=window.CAMPAIGN || {};
+  const digits=String(c.contactPhone||'').replace(/\D/g,'');
+  if(digits.length===10) document.querySelectorAll('[data-campaign-phone]').forEach(a=>{a.href='tel:+1'+digits;a.textContent='('+digits.slice(0,3)+') '+digits.slice(3,6)+'-'+digits.slice(6);});
+  const form=document.getElementById('community-feedback');
+  if(!form) return;
+  const endpoint=String(c.feedbackEndpoint||'').trim();
+  if(!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint)) return;
+  form.action=endpoint; form.hidden=false;
+  document.getElementById('feedback-fields').disabled=false;
+  document.getElementById('feedback-unavailable').hidden=true;
+  form.addEventListener('submit',async e=>{
+    e.preventDefault(); if(!form.reportValidity()) return;
+    const output=document.getElementById('feedback-result'), btn=form.querySelector('button[type="submit"]');
+    btn.disabled=true; output.textContent='Sending…';
+    try {const response=await fetch(endpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+      if(!response.ok) throw new Error('Submission rejected');
+      form.reset(); output.textContent='Your feedback was submitted. Thank you.';
+    } catch(err) {output.textContent='Your feedback could not be submitted. Please try again or contact the campaign directly.';}
+    finally {btn.disabled=false;}
+  });
+})();
