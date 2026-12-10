@@ -512,3 +512,17 @@ p {color:var(--ink-muted);}
 .spam-trap {position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;}
 .phone-line {margin-top:20px;}
 @media(max-width:650px){.roadmap-grid{grid-template-columns:1fr;}.feedback-panel{padding:18px;}.topic-card{min-height:190px;}}
+
+/* Community survey: consistent surfaces, readable question groups and touch targets. */
+.survey-intro{max-width:780px;}
+.feedback-panel .survey-form-legend{font-size:1.25rem;color:var(--ink);}
+.feedback-panel .survey-question{margin:0 0 24px;padding:20px 0 0;border-top:1px solid var(--border);min-width:0;}
+.feedback-panel .survey-question legend,.feedback-panel .survey-question>label:first-child{font-weight:900;line-height:1.4;margin:0 0 10px;max-width:100%;}
+.feedback-panel .survey-question legend{padding-right:10px;}
+.survey-hint{font-size:14px;margin:0 0 10px;}
+.survey-choices,.survey-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;}
+.feedback-panel .survey-choice{display:flex;align-items:flex-start;gap:10px;font-weight:600;margin:0;padding:9px 10px;min-height:44px;border:1px solid var(--border);border-radius:10px;background:var(--cream);overflow-wrap:anywhere;}
+.feedback-panel input[type=checkbox],.feedback-panel input[type=radio]{flex:none;width:18px;height:18px;accent-color:var(--ink);margin:4px 0 0;}
+.feedback-panel .survey-contact .survey-choice{margin-top:15px;}
+.feedback-panel #feedback-result:not(:empty){padding:14px;background:var(--blue);border-radius:12px;margin:20px 0 0;color:var(--ink);}
+@media(max-width:600px){.survey-choices,.survey-service-grid{grid-template-columns:1fr;}}

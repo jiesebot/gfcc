@@ -227,14 +227,32 @@
   form.action=endpoint; form.hidden=false;
   document.getElementById('feedback-fields').disabled=false;
   document.getElementById('feedback-unavailable').hidden=true;
+  const output=document.getElementById('feedback-result');
+  const btn=form.querySelector('button[type="submit"]');
+  let sending=false;
   form.addEventListener('submit',async e=>{
-    e.preventDefault(); if(!form.reportValidity()) return;
-    const output=document.getElementById('feedback-result'), btn=form.querySelector('button[type="submit"]');
-    btn.disabled=true; output.textContent='Sending…';
-    try {const response=await fetch(endpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    e.preventDefault();
+    if(sending || !form.reportValidity()) return;
+    const answered=[...form.querySelectorAll('[data-survey-answer]')].some(el=>
+      ['checkbox','radio'].includes(el.type) ? el.checked : el.value.trim()!==''
+    );
+    if(!answered){ output.textContent='Please answer at least one survey question before submitting.'; output.focus(); return; }
+    const data=new FormData(form);
+    if(data.has('reply_requested') && !String(data.get('email')||'').trim() && !String(data.get('phone')||'').trim()){
+      output.textContent='Please provide an email or phone number if you would like a reply, or uncheck the reply request.'; output.focus(); return;
+    }
+    // Consolidate multi-select answers so they appear together in email notifications.
+    for(const key of ['connection','local_issues','community_activities']){
+      const values=data.getAll(key); if(values.length) data.set(key,values.join('; '));
+    }
+    for(const [key,value] of [...data.entries()]) if(typeof value==='string' && !value.trim() && key!=='_gotcha') data.delete(key);
+    sending=true; btn.disabled=true; form.setAttribute('aria-busy','true'); output.textContent='Sending…';
+    try {
+      const response=await fetch(endpoint,{method:'POST',body:data,headers:{Accept:'application/json'}});
       if(!response.ok) throw new Error('Submission rejected');
-      form.reset(); output.textContent='Your feedback was submitted. Thank you.';
-    } catch(err) {output.textContent='Your feedback could not be submitted. Please try again or contact the campaign directly.';}
-    finally {btn.disabled=false;}
+      form.reset(); output.textContent='Your feedback was submitted. Thank you for sharing your experiences.';
+    } catch(err) {
+      output.textContent='Your feedback could not be submitted. Your answers are still here. Please try again or contact the campaign directly.';
+    } finally {sending=false; btn.disabled=false; form.removeAttribute('aria-busy'); output.focus();}
   });
 })();

@@ -12,7 +12,7 @@ window.CAMPAIGN = {
   contactEmail: "devan@gieseforcitycouncil.com",
   contactPhone: "920-215-2116",
   // Set to your verified Formspree URL, e.g. https://formspree.io/f/abc123
-  feedbackEndpoint: "",
+  feedbackEndpoint: "https://formspree.io/f/mkjboqdn",
 
   // Optional: add a local image to assets/, then enter its relative path.
   // Example: "assets/devan-photo.jpg"
