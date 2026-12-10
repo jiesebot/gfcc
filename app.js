@@ -54,6 +54,7 @@
   const bio = String(config.biography || '').trim();
   const bioContainer = document.querySelector('#candidate-bio');
   if (bio && bioContainer) {
+    bioContainer.replaceChildren();
     bio.split(/\n\s*\n/).forEach((paragraph) => {
       if (!paragraph.trim()) return;
       const p = document.createElement('p');
@@ -65,17 +66,13 @@
     if (placeholder) placeholder.hidden = true;
   }
 
-  if (config.endorsementConfirmed === true) {
-    const note = document.querySelector('#endorsement-unverified');
-    if (note) note.hidden = true;
-    const quote = String(config.endorsementQuote || '').trim();
-    const quoteEl = document.querySelector('#endorsement-quote');
-    if (quote && quoteEl) {
-      quoteEl.textContent = `“${quote.replace(/^[“\"]|[”\"]$/g,'')}”`;
-      quoteEl.hidden = false;
-      const attr = document.querySelector('#endorsement-quote-attribution');
-      if (attr) {attr.textContent = 'Amaad Rivera-Wagner · Wisconsin State Representative';attr.hidden = false;}
-    }
+  // Optional transparent portrait layered over the landscape hero.
+  const heroHeadshot = String(config.heroHeadshot || '').trim();
+  const heroImage = document.getElementById('hero-headshot');
+  if (heroImage && (/^https:\/\//i.test(heroHeadshot) || /^assets\/[\w.-]+\.(png|webp|avif)$/i.test(heroHeadshot))) {
+    heroImage.addEventListener('load', () => { heroImage.hidden = false; document.querySelector('.landscape-hero')?.classList.add('has-headshot'); });
+    heroImage.addEventListener('error', () => { heroImage.hidden = true; document.querySelector('.landscape-hero')?.classList.remove('has-headshot'); });
+    heroImage.src = heroHeadshot;
   }
 
   const email = String(config.contactEmail || '').trim();
@@ -213,4 +210,46 @@
       open.hidden = false;
     }
   }
+})();
+
+// Campaign telephone and optional Formspree feedback
+(() => {
+  const c=window.CAMPAIGN || {};
+  const digits=String(c.contactPhone||'').replace(/\D/g,'');
+  if(digits.length===10) document.querySelectorAll('[data-campaign-phone]').forEach(a=>{a.href='tel:+1'+digits;a.textContent='('+digits.slice(0,3)+') '+digits.slice(3,6)+'-'+digits.slice(6);});
+  const form=document.getElementById('community-feedback');
+  if(!form) return;
+  const endpoint=String(c.feedbackEndpoint||'').trim();
+  if(!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint)) return;
+  form.action=endpoint; form.hidden=false;
+  document.getElementById('feedback-fields').disabled=false;
+  document.getElementById('feedback-unavailable').hidden=true;
+  const output=document.getElementById('feedback-result');
+  const btn=form.querySelector('button[type="submit"]');
+  let sending=false;
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(sending || !form.reportValidity()) return;
+    const answered=[...form.querySelectorAll('[data-survey-answer]')].some(el=>
+      ['checkbox','radio'].includes(el.type) ? el.checked : el.value.trim()!==''
+    );
+    if(!answered){ output.textContent='Please answer at least one survey question before submitting.'; output.focus(); return; }
+    const data=new FormData(form);
+    if(data.has('reply_requested') && !String(data.get('email')||'').trim() && !String(data.get('phone')||'').trim()){
+      output.textContent='Please provide an email or phone number if you would like a reply, or uncheck the reply request.'; output.focus(); return;
+    }
+    // Consolidate multi-select answers so they appear together in email notifications.
+    for(const key of ['connection','local_issues','community_activities']){
+      const values=data.getAll(key); if(values.length) data.set(key,values.join('; '));
+    }
+    for(const [key,value] of [...data.entries()]) if(typeof value==='string' && !value.trim() && key!=='_gotcha') data.delete(key);
+    sending=true; btn.disabled=true; form.setAttribute('aria-busy','true'); output.textContent='Sending…';
+    try {
+      const response=await fetch(endpoint,{method:'POST',body:data,headers:{Accept:'application/json'}});
+      if(!response.ok) throw new Error('Submission rejected');
+      form.reset(); output.textContent='Your feedback was submitted. Thank you for sharing your experiences.';
+    } catch(err) {
+      output.textContent='Your feedback could not be submitted. Your answers are still here. Please try again or contact the campaign directly.';
+    } finally {sending=false; btn.disabled=false; form.removeAttribute('aria-busy'); output.focus();}
+  });
 })();
