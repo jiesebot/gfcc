@@ -526,3 +526,22 @@ p {color:var(--ink-muted);}
 .feedback-panel .survey-contact .survey-choice{margin-top:15px;}
 .feedback-panel #feedback-result:not(:empty){padding:14px;background:var(--blue);border-radius:12px;margin:20px 0 0;color:var(--ink);}
 @media(max-width:600px){.survey-choices,.survey-service-grid{grid-template-columns:1fr;}}
+
+/* Meet Devan: biography and keyboard-accessible FAQ. */
+.about-detail-grid {align-items:start;}
+.about-narrative .bio-content p {font-size:17px;line-height:1.72;margin-bottom:20px;}
+.candidate-faq {background:var(--cream);border-top:1px solid var(--border);}
+.candidate-faq-list {display:grid;gap:12px;max-width:940px;}
+.candidate-faq-item {background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 5px 20px rgba(36,58,70,.035);}
+.candidate-faq-item summary {display:flex;align-items:center;gap:16px;cursor:pointer;list-style:none;padding:19px 24px;font-weight:900;color:var(--ink);line-height:1.4;min-height:64px;}
+.candidate-faq-item summary::-webkit-details-marker {display:none;}
+.candidate-faq-item summary::after {content:"+";font-size:24px;line-height:1;font-weight:700;margin-left:auto;flex:none;color:var(--coral-deep);}
+.candidate-faq-item[open] summary::after {content:"−";}
+.candidate-faq-item[open] summary {background:var(--peach-light);}
+.candidate-faq-item summary:focus-visible {outline-offset:-4px;}
+.faq-number {display:grid;place-items:center;width:35px;height:35px;flex:none;background:var(--citrus);border-radius:12px;font-size:12px;letter-spacing:.04em;}
+.faq-question {font-size:17px;}
+.faq-answer {padding:18px 24px 24px 75px;}
+.faq-answer p {font-size:16px;line-height:1.75;margin:0;}
+.faq-answer .inline-link {margin-top:16px;}
+@media(max-width:600px){.candidate-faq-item summary{gap:11px;padding:15px;}.faq-question{font-size:16px;}.faq-answer{padding:14px 18px 20px;}}

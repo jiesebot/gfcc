@@ -54,6 +54,7 @@
   const bio = String(config.biography || '').trim();
   const bioContainer = document.querySelector('#candidate-bio');
   if (bio && bioContainer) {
+    bioContainer.replaceChildren();
     bio.split(/\n\s*\n/).forEach((paragraph) => {
       if (!paragraph.trim()) return;
       const p = document.createElement('p');
